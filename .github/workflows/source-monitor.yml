@@ -23,15 +23,15 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       - run: python scripts/source_monitor_offline.py --as-of "$(date -u +%F)" --output build/source-monitor
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: source-register-health
           path: build/source-monitor/
@@ -47,18 +47,18 @@ jobs:
       contents: write
     steps:
       - name: Check out immutable revision
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 1
       - name: Provision Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
-          python-version: '3.13'
+          python-version: '3.15'
       - name: Provision reviewed uv toolchain
         uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
         with:
-          version: '0.10.0'
+          version: '0.14.0'
           enable-cache: true
           cache-dependency-glob: uv.lock
           download-from-astral-mirror: false
@@ -77,7 +77,7 @@ jobs:
             --source-commit "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - name: Upload checksum-bound monitoring receipt
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: public-b0-monitor-${{ github.run_id }}-${{ github.run_attempt }}
           path: build/public-b0-monitor/receipt.json

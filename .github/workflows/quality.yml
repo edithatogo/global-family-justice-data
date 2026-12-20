@@ -208,13 +208,6 @@ jobs:
           --junitxml=build/junit-coverage.xml
       - name: Enforce coverage budgets
         run: uv run python -m gfjd harness coverage build/coverage.json
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@0f8570b1a125f4937846a11fcfa3bcd548bd8c97 # v4.6.0
-        with:
-          files: build/coverage.xml
-          use_oidc: true
-          fail_ci_if_error: true
-          slug: edithatogo/global-family-justice-data
       - name: Upload coverage receipts
         if: ${{ always() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

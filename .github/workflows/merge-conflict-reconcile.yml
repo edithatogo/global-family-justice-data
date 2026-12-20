@@ -17,11 +17,14 @@ permissions:
 
 concurrency:
   group: merge-conflict-reconciliation
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   reconcile:
-    cache-mode: none
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
     if: >-
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.name != 'Merge conflict reconciliation' &&

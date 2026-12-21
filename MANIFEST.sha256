@@ -18,6 +18,7 @@ cde2e700f7ceb55179c2c3c1f49f19608804c676e02d52bc6e40750fd89e1f5e  .github/workfl
 1616c709bcc89c1faf07ea8f99e3ab9542526808f7a721b22842771c5932da68  .github/workflows/g2-official-publication-feed-monitor.yml
 75f30cfa72cb09af71e4c32acdcf39dbd27fb646231195d54dd17010e2f5f09e  .github/workflows/g2-statcan-family-law-metadata-monitor.yml
 37f0729d15729a75c85b84a3d50ebf2a6acfa84afb389c7d60dd4f8d61ce0ccb  .github/workflows/g2-uk-family-release-calendar-monitor.yml
+037be76ba2e1a658ecb6f88fd868e9f7aa6206a7bbe5038221560d454b1ca835  .github/workflows/merge-conflict-reconcile.yml
 fc19d78f4a309105d3e6e13d6331bb9f4e31c59a32939f33e65543cad3c6a617  .github/workflows/privacy-secrets.yml
 4e757a25a5cce274da5e9f6c15c006c75855600f1112dfe5c845dfa4db70694c  .github/workflows/quality.yml
 a25f735301bc858d0f28e25fb00086f77dc1014ed0469ce98f29d57d70170ef1  .github/workflows/release-candidate.yml

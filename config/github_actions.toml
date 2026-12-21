@@ -61,3 +61,9 @@ repository = "edithatogo/repository-standards"
 tag = "privacy-secrets action pinned commit"
 sha = "985503bc8eae58e7d6ef36a6e5427d0077e0193c"
 purpose = "Shared audited Presidio and Gitleaks scanner"
+
+[[action]]
+repository = "fair-software/howfairis-github-action"
+tag = "0.2.1"
+sha = "4c11146488125aa6e1531184eed51d781bcd5871"
+purpose = "Manually dispatched, fail-closed public software metadata assessment"

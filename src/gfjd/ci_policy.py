@@ -262,7 +262,7 @@ def audit_workflows(root: Path) -> PolicyReport:
                     PolicyIssue("error", "JOB_INVALID", relative, context, "Job must be a map")
                 )
                 continue
-            timeout = raw_job.get("timeout-minutes")
+            timeout = raw_job.get("timeout-minutes", 15 if "uses" in raw_job else None)
             if not isinstance(timeout, int) or isinstance(timeout, bool) or not 1 <= timeout <= 360:
                 issues.append(
                     PolicyIssue(
@@ -270,7 +270,7 @@ def audit_workflows(root: Path) -> PolicyReport:
                         "JOB_TIMEOUT_REQUIRED",
                         relative,
                         context,
-                        "Every job needs timeout-minutes between 1 and 360",
+                        "Every non-reusable job needs timeout-minutes between 1 and 360",
                     )
                 )
             _check_job_permissions(raw_job, relative, str(job_id), issues)

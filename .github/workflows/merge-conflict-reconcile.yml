@@ -21,7 +21,6 @@ concurrency:
 
 jobs:
   reconcile:
-    timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: read

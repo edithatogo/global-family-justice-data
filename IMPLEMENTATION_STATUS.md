@@ -440,3 +440,13 @@ local payload digests and exercised bounded PDF, ZIP and XLSX safety mechanics.
 AUS, ZAF and USA PDFs and GBR ZIP, with 100% critical and overall concordance.
 These are supporting reproducibility receipts only; rows remain quarantined
 and no semantic, rights, layer, maturity or gate acceptance is claimed.
+
+### Read-only conflict observation for pull requests (2026-12-26)
+
+The observer now listens for completion of the existing `Quality harness` on
+pull requests. It keeps both prospective G2 monitors, the default-branch
+push, manual dispatch and daily schedule. The caller still has read-only
+access. Completion wakes the observer regardless of the check result and
+grants no merge or programme authority. The source manifest covers the
+updated workflow and this entry. Verify the next pull request against the
+default branch to confirm delivery of the completion event.

@@ -5,7 +5,7 @@ on:
   push:
     branches: ["main"]
   workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; no triggering-run artifacts, code or success-based authority.
-    workflows: ["G2 prospective official-manifest monitor", "G2 prospective official publication feed monitor"]
+    workflows: ["G2 prospective official-manifest monitor", "G2 prospective official publication feed monitor", "Quality harness"]
     types: [completed]
   workflow_dispatch:
   schedule:

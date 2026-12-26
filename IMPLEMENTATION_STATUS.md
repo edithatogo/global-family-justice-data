@@ -6,6 +6,13 @@
 
 This repository is a bootstrap-ready engineering and programme-control baseline. It is not a completed international family-justice dataset and is not the stable v1.0 service.
 
+## Continuation ledger — 2026-12-26 offline workflow
+
+The offline workflow now groups runs by event and ref. The manifest includes
+the caller at its existing pinned revision. Local verification covered 1,419
+manifest entries, 17 workflows and 46 repository controls. Runner qualification
+and programme decisions remain separate.
+
 ## Continuation ledger — 2026-11-15 issue-form metadata
 
 Corrected the top-level `about` key to `description` in the correction,

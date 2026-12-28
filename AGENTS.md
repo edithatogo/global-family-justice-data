@@ -14,6 +14,14 @@ Codex reads this file before doing any work in the repository.
 10. Before ending a work session, rerun relevant checks, commit coherent completed work, and update `IMPLEMENTATION_STATUS.md` or a clearly identified continuation ledger.
 11. For single-maintainer autonomous work, build `build/autonomy/autonomy-context.md`, use `autonomy-fast` during iteration, and run `autonomy-full` at phase closeout. Treat its external-boundary list as fail-closed.
 
+## Local maintenance proposals
+
+An owner-authorized local agent may edit files on a dedicated proposal branch
+for a reviewed conflict, PR integration, quality, safety, privacy, documentation,
+an open issue or one ready Conductor unit. Follow the local maintenance steps
+in `CONTRIBUTING.md`. Keep credentials, deployment authority, governance decisions
+and the default branch outside the worker. Use only public or synthetic context.
+
 ## Standing owner direction and proportional decisions
 
 The repository owner is the sole accountable decision-maker. Their standing

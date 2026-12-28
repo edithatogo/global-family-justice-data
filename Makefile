@@ -20,6 +20,7 @@ help:
 	@echo "integration-rehearsals   Exercise data, evidence, warehouse, backup and release paths"
 	@echo "package-reproducibility  Build two wheels and require byte identity"
 	@echo "release-reproducibility  Build two release archives and require byte identity"
+	@echo "maintenance-check        Check a local agent change against the pinned standard and full suite"
 	@echo "autonomy-context        Build and verify the deterministic agent resume packet"
 	@echo "autonomy-fast           Fast fail-closed autonomous iteration gate"
 	@echo "autonomy-full           Maximal autonomous checkpoint harness"
@@ -152,6 +153,16 @@ bootstrap-preflight:
 
 bootstrap-plan:
 	PYTHONPATH=src $(PYTHON) -m gfjd bootstrap plan --scan-root .. --output build/bootstrap
+
+# Use a separate, trusted standards checkout. Keep publication outside the worker.
+.PHONY: maintenance-check
+maintenance-check:
+	@git symbolic-ref --short HEAD | grep -vx main
+	@test "$$(git -C "$${REPOSITORY_STANDARDS:?Set REPOSITORY_STANDARDS to the pinned checkout}" rev-parse HEAD)" = 06cbb4d763719f0ef00ea22b519c9f496482b8de
+	git -C "$$REPOSITORY_STANDARDS" diff --quiet HEAD -- scripts/local_agent_maintenance.py
+	git diff --check HEAD
+	$(PYTHON) -I -B "$$REPOSITORY_STANDARDS/scripts/local_agent_maintenance.py" check-diff --repo-dir .
+	$(MAKE) autonomy-context check
 
 autonomy-context:
 	PYTHONPATH=src $(PYTHON) -m gfjd autonomy context --output build/autonomy

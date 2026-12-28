@@ -29,7 +29,7 @@ jobs:
       - name: Observe exact official family-court calendar only
         run: |
           mkdir -p build/g2-uk-family-calendar
-          uv run python scripts/g2_uk_family_release_calendar_monitor.py --contract config/g2_uk_family_release_calendar_monitor.json --output build/g2-uk-family-calendar --checked-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --source-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          uv run python scripts/g2_uk_family_release_calendar_monitor.py --contract config/g2_uk_family_release_calendar_monitor.json --output build/g2-uk-family-calendar --checked-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --source-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" || status=$?; if [ "${status:-0}" -eq 3 ]; then echo "::warning::Monitor outcome is review_required; see uploaded receipt artifact."; echo "Monitor outcome: review_required (exit 3). See uploaded receipt artifact." >> "$GITHUB_STEP_SUMMARY"; elif [ "${status:-0}" -ne 0 ]; then exit "$status"; fi
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: ${{ always() }}
         with: {name: "g2-uk-family-calendar-${{ github.run_id }}-${{ github.run_attempt }}", path: build/g2-uk-family-calendar/, if-no-files-found: error, retention-days: 90}

@@ -6,6 +6,18 @@
 
 This repository is a bootstrap-ready engineering and programme-control baseline. It is not a completed international family-justice dataset and is not the stable v1.0 service.
 
+## Continuation ledger — 2026-12-28 local maintenance
+
+PR #286 changed the exit handling of five monitors. Their earlier digests
+matched the previous revision. Refreshing just those entries restored the
+1,419-file manifest check. The monitor behaviour is unchanged here.
+
+The new `make maintenance-check` uses the shared diff checker in a separate
+trusted checkout. It rejected a default branch, an empty change, a protected
+workflow edit, a missing checkout and the wrong revision. The local proposal
+passed the full check with 2,301 tests passed and four skipped. Hosted writes
+still require a protected environment. This records no programme decision.
+
 ## Continuation ledger — 2026-12-26 offline workflow
 
 The offline workflow now groups runs by event and ref. The manifest includes

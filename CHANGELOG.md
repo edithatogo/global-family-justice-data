@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+- Check local maintenance proposals against the pinned repository standard and
+  existing quality gate. Hosted write permissions remain unchanged.
+- Refresh the five monitor checksums affected by the exit-code handling in
+  PR #286. The existing checks continue to reject stale source manifests.
+
 ## [0.3.0] — 2026-07-19
 
 ### Added

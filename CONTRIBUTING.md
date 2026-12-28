@@ -40,6 +40,32 @@ Run:
 make check
 ```
 
+## Local maintenance proposals
+
+Use an approved public task with a defined file scope and acceptance test. The
+read-only conflict observer never edits a PR. An authorized local agent can
+prepare changes in a fresh worktree without granting an Actions job a write
+token or requesting a paid review.
+
+1. Fetch the current public default branch. In a trusted checkout of
+   [repository-standards](https://github.com/edithatogo/repository-standards),
+   create a separate worktree with
+   `git worktree add --detach ../standards-check 06cbb4d763719f0ef00ea22b519c9f496482b8de`.
+   Set `REPOSITORY_STANDARDS` to its absolute path.
+2. In this repository, use `git worktree add -b agent/task-id ../gfjd-task origin/main`
+   with a unique task name. Use the locked environment there. Check the starting
+   manifest and follow `AGENTS.md` before editing. Give the local worker only
+   the authorized files and public context.
+3. Review each changed path. After freezing the source, refresh the manifest
+   with `python -m gfjd.manifest --write` and verify the precise digest changes.
+   Run `make maintenance-check` before committing. The target checks the
+   proposal with the pinned standards tool, then runs the autonomy checks and
+   full local gate. A failed check blocks submission.
+4. The integrator reviews the diff, rechecks the current branch and PR heads,
+   and submits the approved changes through the normal signed PR process.
+   Keep release, rights, issue closure and programme decisions with their
+   designated owners. Never put a sensitive finding into the public patch.
+
 ## Change expectations
 
 - Small, reviewable pull requests are preferred.

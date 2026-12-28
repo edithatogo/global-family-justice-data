@@ -6,6 +6,15 @@
 
 This repository is a bootstrap-ready engineering and programme-control baseline. It is not a completed international family-justice dataset and is not the stable v1.0 service.
 
+## Continuation note — 2026-12-28 fresh-clone verification
+
+A local rehearsal of the merged maintenance target accepted a reversible
+documentation change but failed the historical decision signature test in
+a new clone. Setting Git's existing signer file as in the quality workflow
+allowed the same change to pass all 2,301 tests with four skips and the
+release rehearsal. The patch reversed cleanly. The contributor guide now
+covers this setup. No signer, decision or verification rule changed.
+
 ## Continuation ledger — 2026-12-28 local maintenance
 
 PR #286 changed the exit handling of five monitors. Their earlier digests

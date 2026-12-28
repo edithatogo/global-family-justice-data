@@ -52,16 +52,29 @@ token or requesting a paid review.
    create a separate worktree with
    `git worktree add --detach ../standards-check 06cbb4d763719f0ef00ea22b519c9f496482b8de`.
    Set `REPOSITORY_STANDARDS` to its absolute path.
-2. In this repository, use `git worktree add -b agent/task-id ../gfjd-task origin/main`
+
+2. Use a full Git clone of Global Family Justice Data. The gate verifies a
+   historical signed decision. Check the approved signer policy before any
+   edits. If Git has no signer configuration, run the same setup as CI in
+   the trusted Global Family Justice Data clone.
+
+   ```sh
+   git config --local gpg.ssh.allowedSignersFile config/ssh_allowed_signers
+   ```
+
+   Preserve an existing trusted configuration. Stop if the signer policy
+   changes or verification fails. Keep signature verification enabled.
+
+3. In this repository, use `git worktree add -b agent/task-id ../gfjd-task origin/main`
    with a unique task name. Use the locked environment there. Check the starting
    manifest and follow `AGENTS.md` before editing. Give the local worker only
    the authorized files and public context.
-3. Review each changed path. After freezing the source, refresh the manifest
+4. Review each changed path. After freezing the source, refresh the manifest
    with `python -m gfjd.manifest --write` and verify the precise digest changes.
    Run `make maintenance-check` before committing. The target checks the
    proposal with the pinned standards tool, then runs the autonomy checks and
    full local gate. A failed check blocks submission.
-4. The integrator reviews the diff, rechecks the current branch and PR heads,
+5. The integrator reviews the diff, rechecks the current branch and PR heads,
    and submits the approved changes through the normal signed PR process.
    Keep release, rights, issue closure and programme decisions with their
    designated owners. Never put a sensitive finding into the public patch.

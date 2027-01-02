@@ -258,7 +258,7 @@ def validate_shared_document(version: str, raw: bytes) -> dict[str, Any]:
         if type(document) is not dict:
             raise SharedMedallionError("shared document must be an object")
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
-        if next(validator.iter_errors(document), None) is not None:
+        if next(validator.iter_errors(document), None) is not None:  # ty: ignore[invalid-argument-type]
             raise SharedMedallionError("shared document schema violation")
         if version == "v1":
             _validate_v1_semantics(document)

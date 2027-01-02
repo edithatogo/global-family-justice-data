@@ -79,7 +79,7 @@ def _parse(raw: bytes) -> dict[str, Any]:
     return cast(dict[str, Any], value)
 
 
-def _deny_resource(uri: str) -> Resource[Any]:
+def _deny_resource(uri: str) -> Resource:
     raise NoSuchResource(uri)
 
 
@@ -154,7 +154,7 @@ def validate_design_event(event_bytes: bytes, schema_bytes: bytes) -> dict[str, 
             )
         )
         _require(not str(event.get("eventTime", "")).endswith("-00:00"))
-        registry: Registry[Any] = Registry(retrieve=_deny_resource).with_resource(  # type: ignore[call-arg]
+        registry: Registry = Registry(retrieve=_deny_resource).with_resource(  # type: ignore[call-arg]
             SCHEMA_URL, Resource.from_contents(schema)
         )
         Draft202012Validator(schema, registry=registry, format_checker=_formats()).validate(event)

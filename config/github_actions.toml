@@ -15,8 +15,8 @@ purpose = "Python runtime provisioning"
 
 [[action]]
 repository = "astral-sh/setup-uv"
-tag = "v8.3.2"
-sha = "11f9893b081a58869d3b5fccaea48c9e9e46f990"
+tag = "v10.4.2"
+sha = "36300bab3f61b84e19f32b6bd26b7897f3c7e951"
 purpose = "Reviewed uv runtime provisioning and lock-keyed cache"
 
 [[action]]

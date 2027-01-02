@@ -78,7 +78,7 @@ def _assess(raw: bytes, expected_sha: str, schema_raw: bytes) -> dict[str, Any]:
     require(type(schema_raw) is bytes and 0 < len(schema_raw) <= 1024 * 1024)
     require(_sha(schema_raw) == SCHEMA_SHA256)
     schema = parse_json(schema_raw)
-    registry: Registry[Any] = Registry(retrieve=_deny).with_resource(  # type: ignore[call-arg]
+    registry: Registry = Registry(retrieve=_deny).with_resource(  # type: ignore[call-arg]
         SCHEMA_URL, Resource.from_contents(schema)
     )
     validator = Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
